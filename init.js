@@ -1,6 +1,14 @@
-/* global Plugins, Headlines, xhr, dojo, fox, __ */
+/* global require, PluginHost, Plugins, Headlines, xhr, dojo, fox, __ */
 
 Plugins.Mailto = {
+	init: function() {
+		PluginHost.register(PluginHost.HOOK_HEADLINE_TOOLBAR_SELECT_MENU_ITEM2, (action) => {
+			if (action == "Plugins.Mailto.send()")
+				this.send();
+
+				return true;
+		});
+	},
 	send: function (id) {
 		if (!id) {
 			const ids = Headlines.getSelected();
@@ -31,9 +39,16 @@ Plugins.Mailto = {
 	}
 };
 
-// override default hotkey action if enabled
-Plugins.Mail = Plugins.Mail || {};
+require(['dojo/_base/kernel', 'dojo/ready'], function  (dojo, ready, script) {
+	ready(function() {
 
-Plugins.Mail.onHotkey = function(id) {
-	Plugins.Mailto.send(id);
-};
+		// override default hotkey action if enabled
+		Plugins.Mail = Plugins.Mail || {};
+
+		Plugins.Mail.onHotkey = function(id) {
+			Plugins.Mailto.send(id);
+		};
+
+		Plugins.Mailto.init();
+	})
+});

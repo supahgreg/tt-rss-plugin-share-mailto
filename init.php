@@ -9,11 +9,11 @@ class MailTo extends Plugin {
 
 	function init($host) {
 		$host->add_hook($host::HOOK_ARTICLE_BUTTON, $this);
-		$host->add_hook($host::HOOK_HEADLINE_TOOLBAR_SELECT_MENU_ITEM, $this);
+		$host->add_hook($host::HOOK_HEADLINE_TOOLBAR_SELECT_MENU_ITEM2, $this);
 	}
 
-	function hook_headline_toolbar_select_menu_item($feed_id, $is_cat) {
-		return "<div dojoType='dijit.MenuItem' onclick='Plugins.Mailto.send()'>".__('Forward by email (mailto:)')."</div>";
+	function hook_headline_toolbar_select_menu_item2($feed_id, $is_cat) {
+		return "<option value='Plugins.Mailto.send()'>".__('Forward by email (mailto:)')."</option>";
 	}
 
 	function get_js() {
