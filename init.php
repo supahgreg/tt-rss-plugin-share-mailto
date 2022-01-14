@@ -23,7 +23,7 @@ class MailTo extends Plugin {
 	function hook_article_button($line) {
 		return "<i class='material-icons' style=\"cursor : pointer\"
 					onclick=\"Plugins.Mailto.send(".$line["id"].")\"
-					title='".__('Forward by email (mailto:)')."'>mail_outline</i>";
+					title=\"".__('Forward by email (mailto:)')."\">mail_outline</i>";
 	}
 
 	function emailArticle() : void {
